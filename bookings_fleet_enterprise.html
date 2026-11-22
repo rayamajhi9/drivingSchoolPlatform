@@ -255,7 +255,7 @@
         background: transparent; color: inherit; font: inherit; cursor: pointer;
       }
       .weekly-table th button:hover { background: var(--primary-light); }
-      .weekly-table th:first-child {
+      .weekly-table thead th:first-child {
         width: 68px; position: sticky; left: 0; z-index: 10; background: #f1f5f9;
         box-shadow: 2px 0 5px -2px rgba(15, 23, 42, 0.14);
       }
@@ -263,7 +263,7 @@
       .today-pill { display: inline-block; background: var(--primary); color: #fff; font-size: 0.6rem; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 3px; }
 
       .weekly-table td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 5px; vertical-align: top; min-height: 62px; background: #fff; }
-      .weekly-table td.time-col {
+      .weekly-table tbody th.time-col {
         background: #f8fafc; font-weight: 700; font-size: 0.72rem; color: var(--border-dark);
         text-align: center; vertical-align: middle; position: sticky; left: 0; z-index: 5;
         box-shadow: 2px 0 5px -2px rgba(15, 23, 42, 0.12);
@@ -1390,9 +1390,9 @@
             </div>
           </div>
         </section>
-        </main>
       </div>
     </section>
+    </main>
 
     <footer class="workspace-footer" aria-label="Workspace tools">
       <div class="footer-tools-heading">
