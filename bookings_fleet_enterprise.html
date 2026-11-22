@@ -353,6 +353,29 @@
       .profile-enrollment-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 0.74rem; }
       .profile-enrollment-stats strong { display: block; font-size: 0.84rem; margin-top: 2px; }
       .profile-empty-state { padding: 20px; border: 1px dashed var(--border); border-radius: 8px; color: var(--muted); text-align: center; font-size: 0.82rem; }
+      .trainer-directory { padding: clamp(18px, 4vw, 44px); border-radius: 12px; background: #060817; color: #dbe4f3; }
+      .trainer-directory-heading { max-width: 850px; margin: 0 auto 32px; text-align: center; }
+      .trainer-trust-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border: 1px solid #26355d; border-radius: 999px; background: #111a36; color: #a8c5ff; font-size: 0.69rem; font-weight: 800; letter-spacing: 0.04em; }
+      .trainer-directory-heading h3 { margin: 16px 0 8px; color: #f8fafc; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; line-height: 1.1; }
+      .trainer-directory-heading p { margin: 0; color: #a8b2c7; font-size: 0.94rem; }
+      .trainer-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 350px)); justify-content: center; gap: 22px; }
+      .trainer-profile-card { padding: 16px; overflow: hidden; border: 1px solid #24283a; border-radius: 22px; background: #101321; box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22); }
+      .trainer-photo-wrap { position: relative; overflow: hidden; aspect-ratio: 1.48; border-radius: 15px; background: #1c2437; }
+      .trainer-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .trainer-cert-badge, .trainer-rating-badge { position: absolute; display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; }
+      .trainer-cert-badge { top: 12px; right: 12px; background: #22c55e; color: #f0fdf4; }
+      .trainer-rating-badge { bottom: 12px; left: 12px; background: #172033; color: #f8fafc; }
+      .trainer-rating-star { color: #facc15; font-size: 0.9rem; }
+      .trainer-profile-card h4 { margin: 16px 0 3px; color: #f8fafc; font-size: 1.12rem; font-weight: 900; }
+      .trainer-specialty { margin: 0 0 14px; color: #80aaff; font-size: 0.78rem; font-weight: 700; }
+      .trainer-details { display: grid; gap: 8px; margin: 0 0 14px; }
+      .trainer-detail-row { display: flex; align-items: baseline; gap: 8px; color: #cbd5e1; font-size: 0.77rem; }
+      .trainer-detail-row::before { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #60a5fa; content: ""; }
+      .trainer-detail-row strong { color: #f8fafc; }
+      .trainer-vehicle { padding: 10px 12px; border: 1px solid #252a3d; border-radius: 12px; background: #151a2b; color: #eef2ff; font-size: 0.76rem; font-weight: 700; }
+      .trainer-vehicle-label { margin-right: 5px; color: #7da8ff; }
+      .trainer-book-button { width: 100%; margin-top: 14px; padding: 11px 14px; border: 1px solid #29334b; border-radius: 12px; background: #20293b; color: #f8fafc; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: background 0.15s ease, transform 0.15s ease; }
+      .trainer-book-button:hover { background: #2b3850; transform: translateY(-1px); }
       .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
       .modal-existing-package[aria-pressed="true"], .modal-catalog-package[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-light); }
       .modal-existing-package:disabled { opacity: 0.58; cursor: not-allowed; }
@@ -823,6 +846,9 @@
         <a class="sidebar-link" href="#paneUserProfiles" data-jump-pane="paneUserProfiles" title="User Profile">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>User Profile</span>
         </a>
+        <a class="sidebar-link" href="#paneTrainerProfiles" data-jump-pane="paneTrainerProfiles" title="Trainer Profiles">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM16 5.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5v1"/></svg><span>Trainer Profiles</span>
+        </a>
         <a class="sidebar-link" href="#panePackagesManager" data-jump-pane="panePackagesManager" title="Packages">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9"/></svg><span>Packages</span>
         </a>
@@ -1047,6 +1073,26 @@
             </div>
           </div>
           <div class="profile-list-grid" id="profileTrackingList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="module-pane" id="paneTrainerProfiles" aria-labelledby="paneTrainerProfilesTitle">
+      <header class="module-pane-heading">
+        <div class="module-pane-title-wrap">
+          <h2 class="module-pane-title" id="paneTrainerProfilesTitle">Trainer Profiles</h2>
+          <p class="module-pane-subtitle">Meet the certified instructors and explore their available vehicles</p>
+        </div>
+        <div class="module-pane-right"><span class="pane-badge">2 Expert Trainers</span></div>
+      </header>
+      <div class="module-pane-body">
+        <div class="trainer-directory">
+          <div class="trainer-directory-heading">
+            <span class="trainer-trust-pill"><span aria-hidden="true">✓</span> BACKGROUND-CHECKED &amp; RTO CERTIFIED INSTRUCTORS</span>
+            <h3>Meet Our Expert Trainers</h3>
+            <p>Patient, certified, and multilingual driving trainers with decade-plus road experience.</p>
+          </div>
+          <div class="trainer-card-grid" id="trainerProfilesGrid"></div>
         </div>
       </div>
     </section>
@@ -2031,7 +2077,7 @@
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
         if (visible) setActiveModuleLink(visible.target.id);
       }, { rootMargin: "-18% 0px -68% 0px", threshold: [0, .15, .35, .6] });
-      ["paneBookingsCalendar","paneUserBooking","paneUserProfiles","panePackagesManager","paneVehicleRegistration","paneFleetManager"].forEach((id) => {
+      ["paneBookingsCalendar","paneUserBooking","paneUserProfiles","paneTrainerProfiles","panePackagesManager","paneVehicleRegistration","paneFleetManager"].forEach((id) => {
         const pane = document.getElementById(id); if (pane) navObserver.observe(pane);
       });
     }
@@ -2170,6 +2216,56 @@
     // =========================================================================
     // 6. PANE 1: WEEKLY CALENDAR & SLOT INSPECTOR
     // =========================================================================
+    const trainerProfiles = [
+      {
+        name: "Arun Kumawat",
+        specialty: "Beginners & RTO Test Track",
+        experience: "12+ Years",
+        languages: "Hindi, English, Punjabi",
+        hub: "Delhi NCR",
+        vehicleId: "veh-1",
+        vehicle: "Maruti Swift (Dual Control)",
+        rating: "4.9",
+        reviews: "420",
+        image: "https://images.pexels.com/photos/33398755/pexels-photo-33398755.png",
+        imageAlt: "Driving instructor seated in a car"
+      },
+      {
+        name: "Varun Kumawat",
+        specialty: "Beginners & RTO Test Track",
+        experience: "12+ Years",
+        languages: "Hindi, English",
+        hub: "Jaipur",
+        vehicleId: "veh-7",
+        vehicle: "Hyundai i20 (Dual Control)",
+        rating: "4.9",
+        reviews: "420",
+        image: "https://images.pexels.com/photos/9519969/pexels-photo-9519969.jpeg",
+        imageAlt: "Driving instructor portrait beside a car"
+      }
+    ];
+
+    function renderTrainerProfiles() {
+      document.getElementById("trainerProfilesGrid").innerHTML = trainerProfiles.map((trainer) => `
+        <article class="trainer-profile-card">
+          <div class="trainer-photo-wrap">
+            <img class="trainer-photo" src="${trainer.image}" alt="${trainer.imageAlt}" loading="lazy" />
+            <span class="trainer-cert-badge"><span aria-hidden="true">✓</span> RTO Certified</span>
+            <span class="trainer-rating-badge"><span class="trainer-rating-star" aria-hidden="true">★</span> ${trainer.rating} <span>(${trainer.reviews})</span></span>
+          </div>
+          <h4>${trainer.name}</h4>
+          <p class="trainer-specialty">${trainer.specialty}</p>
+          <div class="trainer-details">
+            <div class="trainer-detail-row">Experience: <strong>${trainer.experience}</strong></div>
+            <div class="trainer-detail-row">Languages: <strong>${trainer.languages}</strong></div>
+            <div class="trainer-detail-row">Hub: <strong>${trainer.hub}</strong></div>
+          </div>
+          <div class="trainer-vehicle"><span class="trainer-vehicle-label">Vehicle</span>${trainer.vehicle}</div>
+          <button type="button" class="trainer-book-button" data-trainer-vehicle="${trainer.vehicleId}">View available slots with ${trainer.name} <span aria-hidden="true">→</span></button>
+        </article>
+      `).join("");
+    }
+
     let weekStartDate = "2026-11-15";
     let wkSelectedDays = new Set([TODAY_STR]);
     let wkMultiSelect = true;
@@ -2420,6 +2516,23 @@
     }
 
     const weeklyCalendarTable = document.getElementById("weeklyCalendarTable");
+
+    document.getElementById("trainerProfilesGrid").addEventListener("click", (e) => {
+      const button = e.target.closest("[data-trainer-vehicle]");
+      if (!button) return;
+      wkVehicleFilter.value = `VEH:${button.dataset.trainerVehicle}`;
+      wkStatusFilter.value = "Available";
+      wkSelectedDays = new Set([TODAY_STR]);
+      inspMode = "available";
+      document.querySelectorAll("[data-insp-mode]").forEach((modeButton) => {
+        const active = modeButton.dataset.inspMode === inspMode;
+        modeButton.classList.toggle("active-toggle", active);
+        modeButton.setAttribute("aria-pressed", String(active));
+      });
+      renderWeeklyCalendar();
+      renderSlotInspector();
+      document.getElementById("paneBookingsCalendar").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     function updateWeeklySelectionDisplay() {
       weeklyCalendarTable.querySelectorAll("thead th button[data-wk-day]").forEach((button) => {
@@ -3980,6 +4093,7 @@
       updateStatsPill();
       renderWeeklyCalendar();
       renderSlotInspector();
+      renderTrainerProfiles();
       renderUserBookingPane();
       renderProfilesPane();
       renderPackagesPane();
