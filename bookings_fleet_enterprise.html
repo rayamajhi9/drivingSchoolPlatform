@@ -244,8 +244,10 @@
       .weekly-nav-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
       .week-range-label { font-size: 0.88rem; font-weight: 800; padding: 0 6px; white-space: nowrap; }
 
-      .weekly-grid-wrapper { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+      .weekly-grid-wrapper { max-height: 70vh; overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
       .weekly-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 680px; table-layout: fixed; }
+      .weekly-table thead th { position: sticky; top: 0; z-index: 8; }
+      .weekly-table thead th:first-child { z-index: 10; }
       .weekly-table th {
         background: #f1f5f9; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
         padding: 8px 5px; font-size: 0.75rem; font-weight: 700; text-align: center;
