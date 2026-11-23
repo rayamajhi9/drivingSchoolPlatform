@@ -817,6 +817,25 @@
     .trainer-rule-meta { font-size: 0.74rem; color: var(--muted); margin-top: 3px; line-height: 1.5; }
     .trainer-rule-meta b { color: var(--text); font-weight: 700; }
     .trainer-empty-note { font-size: 0.78rem; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+
+    /* Trainer registration & profiles */
+    .trainer-register-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; }
+    .trainer-profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .trainer-profile-card { border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .trainer-profile-head { display: flex; align-items: center; gap: 10px; }
+    .trainer-avatar { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: grid; place-items: center; font-weight: 800; font-size: 0.86rem; border: 1px solid #bfdbfe; }
+    .trainer-profile-head strong { display: block; font-size: 0.9rem; line-height: 1.25; }
+    .trainer-profile-head span { display: block; font-size: 0.74rem; color: var(--primary); font-weight: 700; }
+    .trainer-profile-meta { display: grid; gap: 4px; font-size: 0.76rem; color: var(--muted); margin: 0; }
+    .trainer-profile-meta div { display: flex; justify-content: space-between; gap: 10px; }
+    .trainer-profile-meta b { color: var(--text); font-weight: 600; text-align: right; }
+    .trainer-profile-hours { font-size: 0.76rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; color: var(--muted); }
+    .trainer-profile-hours b { color: var(--text); }
+    .trainer-profile-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .trainer-profile-actions .btn { flex: 1 1 auto; }
+    .trainer-selected-profile { display: none; margin-top: 10px; padding: 9px 11px; border: 1px solid #bfdbfe; background: var(--primary-light); border-radius: 8px; font-size: 0.76rem; color: #1e3a8a; line-height: 1.55; }
+    .trainer-selected-profile.visible { display: block; }
+    .trainer-selected-profile strong { color: #1e3a8a; }
   </style>
 </head>
 <body>
@@ -847,6 +866,9 @@
         </a>
         <a class="sidebar-link" href="#paneUserProfiles" data-jump-pane="paneUserProfiles" title="User Profile">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>User Profile</span>
+        </a>
+        <a class="sidebar-link" href="#paneTrainerRegistration" data-jump-pane="paneTrainerRegistration" title="Trainer Registration">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg><span>Trainer Registration</span>
         </a>
         <a class="sidebar-link" href="#paneTrainerSchedule" data-jump-pane="paneTrainerSchedule" title="Trainer Schedule">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 13v3l2 1"/></svg><span>Trainer Schedule</span>
@@ -1079,6 +1101,74 @@
       </div>
     </section>
 
+    <!-- TRAINER REGISTRATION & PROFILES -->
+    <section class="module-pane" id="paneTrainerRegistration" aria-labelledby="paneTrainerRegistrationTitle">
+      <header class="module-pane-heading">
+        <div class="module-pane-title-wrap">
+          <h2 class="module-pane-title" id="paneTrainerRegistrationTitle">Trainer Registration &amp; Profiles</h2>
+          <p class="module-pane-subtitle">Register trainers once, then manage their working hours in Trainer Schedule</p>
+        </div>
+        <div class="module-pane-right"><span class="pane-badge" id="trainerRosterBadge"></span></div>
+      </header>
+
+      <div class="module-pane-body">
+        <div class="sub-card">
+          <div class="sub-card-header">
+            <h3 class="sub-card-title">Register New Trainer</h3>
+            <span class="section-badge">Trainer Roster</span>
+          </div>
+          <div class="trainer-register-grid">
+            <div class="form-group">
+              <label for="trainerRegName">Full name *</label>
+              <input type="text" id="trainerRegName" placeholder="e.g., Arun Kumawat" />
+            </div>
+            <div class="form-group">
+              <label for="trainerRegPhone">Phone no. *</label>
+              <input type="tel" id="trainerRegPhone" placeholder="+977 98XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="trainerRegSpecialty">Specialization</label>
+              <select id="trainerRegSpecialty">
+                <option value="General">General</option>
+                <option value="Car" selected>Car</option>
+                <option value="Bike">Bike</option>
+                <option value="JCB / Excavator">JCB / Excavator</option>
+                <option value="Mini Bus">Mini Bus</option>
+                <option value="Forklift">Forklift</option>
+                <option value="Tempo">Tempo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="trainerRegExperience">Experience (years)</label>
+              <input type="number" id="trainerRegExperience" min="0" max="60" step="1" value="1" />
+            </div>
+            <div class="form-group">
+              <label for="trainerRegLanguages">Languages</label>
+              <input type="text" id="trainerRegLanguages" placeholder="Nepali, English" />
+            </div>
+            <div class="form-group">
+              <label for="trainerRegHub">Hub / Branch</label>
+              <input type="text" id="trainerRegHub" placeholder="Kathmandu" />
+            </div>
+            <div class="form-group">
+              <label for="trainerRegVehicle">Assigned vehicle</label>
+              <select id="trainerRegVehicle"></select>
+            </div>
+            <button type="button" class="btn btn-primary" id="registerTrainerBtn">+ Register Trainer</button>
+          </div>
+          <div class="inline-feedback" id="trainerRegFeedback" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="sub-card" style="margin-top:16px;">
+          <div class="sub-card-header">
+            <h3 class="sub-card-title">Registered Trainer Profiles</h3>
+            <span class="pane-badge" id="trainerProfileCountBadge" style="background:var(--primary-light);color:var(--primary);border-color:#bfdbfe;">0 trainers</span>
+          </div>
+          <div class="trainer-profile-grid" id="trainerProfileList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- TRAINER SCHEDULE -->
     <section class="module-pane" id="paneTrainerSchedule" aria-labelledby="paneTrainerScheduleTitle">
       <header class="module-pane-heading">
@@ -1129,6 +1219,7 @@
                   <input type="date" id="trainerRangeEnd" />
                 </div>
               </div>
+              <div class="trainer-selected-profile" id="trainerSelectedProfile"></div>
             </div>
 
             <div class="trainer-step">
@@ -1792,9 +1883,9 @@
     // 2. CENTRALIZED STORE, SEED & VERSIONED STORAGE
     // =========================================================================
     const DEFAULT_TRAINERS = [
-      { id: "trn-1", name: "Ram Bahadur Thapa", role: "Senior Instructor" },
-      { id: "trn-2", name: "Sita Sharma", role: "Car Instructor" },
-      { id: "trn-3", name: "Kiran Bhandari", role: "Bike Instructor" }
+      { id: "trn-1", name: "Ram Bahadur Thapa", role: "Senior Instructor", specialty: "Car", phone: "+977 9841001100", experience: 12, languages: "Nepali, English", hub: "Kathmandu", vehicleId: "veh-1" },
+      { id: "trn-2", name: "Sita Sharma", role: "Car Instructor", specialty: "Car", phone: "+977 9812345678", experience: 7, languages: "Nepali, English, Hindi", hub: "Lalitpur", vehicleId: "veh-7" },
+      { id: "trn-3", name: "Kiran Bhandari", role: "Bike Instructor", specialty: "Bike", phone: "+977 9807654321", experience: 9, languages: "Nepali, English", hub: "Bhaktapur", vehicleId: "veh-2" }
     ];
 
     function createSeedState() {
@@ -1895,6 +1986,15 @@
           parsed.version = SCHEMA_VERSION;
           parsed.seq = Number(parsed.seq) || 500;
           if (!Array.isArray(parsed.trainers) || !parsed.trainers.length) parsed.trainers = DEFAULT_TRAINERS.map((trainer) => ({ ...trainer }));
+          parsed.trainers.forEach((trainer) => {
+            const seeded = DEFAULT_TRAINERS.find((item) => item.id === trainer.id) || {};
+            if (!trainer.specialty) trainer.specialty = seeded.specialty || trainer.role || "General";
+            if (!trainer.phone) trainer.phone = seeded.phone || "";
+            if (trainer.experience == null) trainer.experience = seeded.experience || 0;
+            if (!trainer.languages) trainer.languages = seeded.languages || "";
+            if (!trainer.hub) trainer.hub = seeded.hub || "";
+            if (!trainer.vehicleId) trainer.vehicleId = seeded.vehicleId || "";
+          });
           if (!Array.isArray(parsed.trainerSchedules)) parsed.trainerSchedules = [];
           return parsed;
         }
@@ -2181,7 +2281,7 @@
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
         if (visible) setActiveModuleLink(visible.target.id);
       }, { rootMargin: "-18% 0px -68% 0px", threshold: [0, .15, .35, .6] });
-      ["paneBookingsCalendar","paneUserBooking","paneUserProfiles","paneTrainerSchedule","panePackagesManager","paneVehicleRegistration","paneFleetManager"].forEach((id) => {
+      ["paneBookingsCalendar","paneUserBooking","paneUserProfiles","paneTrainerRegistration","paneTrainerSchedule","panePackagesManager","paneVehicleRegistration","paneFleetManager"].forEach((id) => {
         const pane = document.getElementById(id); if (pane) navObserver.observe(pane);
       });
     }
@@ -4257,16 +4357,136 @@
       });
     }
 
+    function trainerVehicleLabel(vehicleId) {
+      const veh = store.vehicles.find((v) => v.id === vehicleId);
+      return veh ? `${veh.plate} · ${veh.model}` : "";
+    }
+
+    function trainerInitials(name) {
+      return String(name || "?").trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase() || "?";
+    }
+
     function renderTrainerSchedulePane() {
       const select = document.getElementById("trainerSelect");
       const trainers = getTrainers();
       const previous = select.value;
-      select.innerHTML = trainers.map((t) => `<option value="${t.id}">${escapeHtml(t.name)} — ${escapeHtml(t.role)}</option>`).join("");
+      select.innerHTML = trainers.map((t) => `<option value="${t.id}">${escapeHtml(t.name)} — ${escapeHtml(t.specialty || t.role || "General")}</option>`).join("");
       if (trainers.some((t) => t.id === previous)) select.value = previous;
+
+      const strip = document.getElementById("trainerSelectedProfile");
+      const selected = trainers.find((t) => t.id === select.value);
+      if (selected) {
+        const rules = getTrainerRules().filter((rule) => rule.trainerId === selected.id).length;
+        const bits = [
+          selected.specialty || selected.role,
+          selected.phone,
+          Number(selected.experience) ? `${selected.experience} yrs experience` : "",
+          selected.languages,
+          selected.hub,
+          trainerVehicleLabel(selected.vehicleId)
+        ].filter(Boolean).map((bit) => escapeHtml(bit));
+        strip.innerHTML = `<strong>${escapeHtml(selected.name)}</strong> · ${bits.join(" · ")}${rules ? ` · <strong>${rules} saved rule${rules === 1 ? "" : "s"}</strong>` : ""}`;
+        strip.classList.add("visible");
+      } else {
+        strip.innerHTML = "";
+        strip.classList.remove("visible");
+      }
+
       document.getElementById("trainerScheduleBadge").textContent = `${trainers.length} Trainer${trainers.length === 1 ? "" : "s"} • ${getTrainerRules().length} Schedule${getTrainerRules().length === 1 ? "" : "s"}`;
       renderSavedTrainerSchedules();
       updateTrainerPreview();
     }
+
+    function renderTrainerRegistrationPane() {
+      const vehicleSelect = document.getElementById("trainerRegVehicle");
+      const previousVehicle = vehicleSelect.value;
+      vehicleSelect.innerHTML = `<option value="">No vehicle</option>` + store.vehicles.map((veh) => `<option value="${veh.id}">${escapeHtml(veh.plate)} · ${escapeHtml(veh.model)}</option>`).join("");
+      if ([...vehicleSelect.options].some((option) => option.value === previousVehicle)) vehicleSelect.value = previousVehicle;
+
+      const trainers = getTrainers();
+      document.getElementById("trainerRosterBadge").textContent = `${trainers.length} Trainer${trainers.length === 1 ? "" : "s"}`;
+      document.getElementById("trainerProfileCountBadge").textContent = `${trainers.length} trainer${trainers.length === 1 ? "" : "s"}`;
+      const list = document.getElementById("trainerProfileList");
+      if (!trainers.length) {
+        list.innerHTML = `<div class="trainer-empty-note">No trainers registered yet. Use the form above to add the first one.</div>`;
+        return;
+      }
+      list.innerHTML = trainers.map((trainer) => {
+        const rules = getTrainerRules().filter((rule) => rule.trainerId === trainer.id);
+        const days = rules.reduce((sum, rule) => sum + computeTrainerOccurrences(rule).length, 0);
+        const meta = [
+          ["Phone", trainer.phone],
+          ["Languages", trainer.languages],
+          ["Hub", trainer.hub],
+          ["Vehicle", trainerVehicleLabel(trainer.vehicleId)]
+        ].filter(([, value]) => value);
+        const specialty = trainer.specialty || trainer.role || "General";
+        return `<article class="trainer-profile-card">
+          <div class="trainer-profile-head">
+            <span class="trainer-avatar" aria-hidden="true">${escapeHtml(trainerInitials(trainer.name))}</span>
+            <div><strong>${escapeHtml(trainer.name)}</strong><span>${escapeHtml(specialty)}${Number(trainer.experience) ? ` · ${Number(trainer.experience)} yrs` : ""}</span></div>
+          </div>
+          ${meta.length ? `<div class="trainer-profile-meta">${meta.map(([label, value]) => `<div><span>${label}</span><b>${escapeHtml(value)}</b></div>`).join("")}</div>` : ""}
+          <div class="trainer-profile-hours"><b>${rules.length} working-hour rule${rules.length === 1 ? "" : "s"}</b> · ${days} working day${days === 1 ? "" : "s"} scheduled</div>
+          <div class="trainer-profile-actions">
+            <button type="button" class="btn btn-outline" data-set-trainer-hours="${trainer.id}">Set Working Hours</button>
+            <button type="button" class="btn btn-danger-sm" data-remove-trainer="${trainer.id}">Delete</button>
+          </div>
+        </article>`;
+      }).join("");
+
+      list.querySelectorAll("[data-set-trainer-hours]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("trainerSelect").value = btn.dataset.setTrainerHours;
+          renderTrainerSchedulePane();
+          document.getElementById("paneTrainerSchedule").scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("Trainer selected — choose the date scope and working hours.", "info");
+        });
+      });
+
+      list.querySelectorAll("[data-remove-trainer]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const trainer = getTrainers().find((t) => t.id === btn.dataset.removeTrainer);
+          if (getTrainerRules().some((rule) => rule.trainerId === btn.dataset.removeTrainer)) {
+            setInlineFeedback("trainerRegFeedback", `Remove ${trainer ? trainer.name : "this trainer"}'s saved working hours before deleting the trainer.`, "error");
+            return;
+          }
+          store.trainers = getTrainers().filter((t) => t.id !== btn.dataset.removeTrainer);
+          persistStore();
+          renderAll();
+          showToast("Trainer removed from the roster.", "info");
+        });
+      });
+    }
+
+    document.getElementById("registerTrainerBtn").addEventListener("click", () => {
+      const name = document.getElementById("trainerRegName").value.trim();
+      const phone = document.getElementById("trainerRegPhone").value.trim();
+      const specialty = document.getElementById("trainerRegSpecialty").value;
+      const experience = Math.max(0, parseInt(document.getElementById("trainerRegExperience").value, 10) || 0);
+      const languages = document.getElementById("trainerRegLanguages").value.trim();
+      const hub = document.getElementById("trainerRegHub").value.trim();
+      const vehicleId = document.getElementById("trainerRegVehicle").value;
+      if (!name || phone.replace(/\D/g, "").length < 7) {
+        setInlineFeedback("trainerRegFeedback", "Full name and a valid phone number are required.", "error");
+        return;
+      }
+      if (getTrainers().some((t) => t.phone && t.phone.replace(/\D/g, "") === phone.replace(/\D/g, ""))) {
+        setInlineFeedback("trainerRegFeedback", `A trainer with phone ${phone} is already registered.`, "error");
+        return;
+      }
+      const trainer = { id: nextId("trn"), name, phone, specialty, experience, languages, hub, vehicleId, role: `${specialty} Instructor` };
+      store.trainers = [...getTrainers(), trainer];
+      ["trainerRegName", "trainerRegPhone", "trainerRegLanguages", "trainerRegHub"].forEach((id) => { document.getElementById(id).value = ""; });
+      document.getElementById("trainerRegExperience").value = "1";
+      document.getElementById("trainerRegVehicle").value = "";
+      persistStore();
+      renderAll();
+      document.getElementById("trainerSelect").value = trainer.id;
+      renderTrainerSchedulePane();
+      setInlineFeedback("trainerRegFeedback", `${name} registered — set their working hours in Trainer Schedule.`, "success");
+      showToast("Trainer registered.", "success");
+    });
 
     function setTrainerScope(scope) {
       trainerScope = scope;
@@ -4389,6 +4609,7 @@
       renderSlotInspector();
       renderUserBookingPane();
       renderProfilesPane();
+      renderTrainerRegistrationPane();
       renderTrainerSchedulePane();
       renderPackagesPane();
       renderFleetSelectionStep();
