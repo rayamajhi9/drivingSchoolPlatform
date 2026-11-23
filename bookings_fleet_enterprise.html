@@ -790,6 +790,33 @@
     }
     @media (prefers-reduced-motion: reduce) { .app-sidebar,.sidebar-link { transition:none; } }
 
+    /* Trainer schedule builder */
+    .trainer-step { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fff; }
+    .trainer-step:last-of-type { margin-bottom: 0; }
+    .trainer-step-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .trainer-step-num { width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 0.76rem; font-weight: 800; }
+    .trainer-step-head strong { display: block; font-size: 0.86rem; line-height: 1.3; }
+    .trainer-step-head span { display: block; font-size: 0.74rem; color: var(--muted); }
+    .trainer-day-list { display: flex; flex-direction: column; gap: 6px; }
+    .trainer-day-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; }
+    .trainer-day-row.is-off { opacity: 0.55; background: #fff; }
+    .trainer-day-row > label { display: inline-flex; align-items: center; gap: 6px; min-width: 88px; font-size: 0.8rem; font-weight: 700; color: var(--text); cursor: pointer; }
+    .trainer-day-row input[type="checkbox"] { width: 15px; height: 15px; min-height: 0; padding: 0; accent-color: var(--primary); }
+    .trainer-day-row input[type="time"] { width: auto; min-width: 104px; padding: 5px 8px; min-height: 32px; font-size: 0.8rem; }
+    .trainer-time-sep { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .trainer-dom-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; margin-top: 6px; }
+    .trainer-dom-chip { min-height: 32px; padding: 4px 0; border-radius: 6px; border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .trainer-dom-chip.active-toggle { background: var(--primary); border-color: var(--primary-hover); color: #fff; }
+    .trainer-occurrence-list { display: flex; flex-direction: column; gap: 5px; max-height: 250px; overflow-y: auto; }
+    .trainer-occurrence-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 9px; border: 1px solid var(--border); border-left: 4px solid var(--avail-dot); border-radius: 7px; background: #fff; font-size: 0.78rem; font-weight: 700; }
+    .trainer-occurrence-row span { color: var(--muted); font-weight: 600; }
+    .trainer-rule-list { display: flex; flex-direction: column; gap: 8px; }
+    .trainer-rule-card { border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 9px 11px; background: #fff; }
+    .trainer-rule-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .trainer-rule-card-head strong { font-size: 0.84rem; }
+    .trainer-rule-meta { font-size: 0.74rem; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+    .trainer-rule-meta b { color: var(--text); font-weight: 700; }
+    .trainer-empty-note { font-size: 0.78rem; color: var(--muted); border: 1px dashed var(--border); border-radius: 8px; padding: 12px; text-align: center; }
   </style>
 </head>
 <body>
@@ -820,6 +847,9 @@
         </a>
         <a class="sidebar-link" href="#paneUserProfiles" data-jump-pane="paneUserProfiles" title="User Profile">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>User Profile</span>
+        </a>
+        <a class="sidebar-link" href="#paneTrainerSchedule" data-jump-pane="paneTrainerSchedule" title="Trainer Schedule">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 13v3l2 1"/></svg><span>Trainer Schedule</span>
         </a>
         <a class="sidebar-link" href="#panePackagesManager" data-jump-pane="panePackagesManager" title="Packages">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9"/></svg><span>Packages</span>
@@ -1045,6 +1075,103 @@
             </div>
           </div>
           <div class="profile-list-grid" id="profileTrackingList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINER SCHEDULE -->
+    <section class="module-pane" id="paneTrainerSchedule" aria-labelledby="paneTrainerScheduleTitle">
+      <header class="module-pane-heading">
+        <div class="module-pane-title-wrap">
+          <h2 class="module-pane-title" id="paneTrainerScheduleTitle">Trainer Schedule Manager</h2>
+          <p class="module-pane-subtitle">Select a single date or a date range, then set recurring working hours weekly or monthly</p>
+        </div>
+        <div class="module-pane-right"><span class="pane-badge" id="trainerScheduleBadge"></span></div>
+      </header>
+
+      <div class="module-pane-body">
+        <div class="pane2-split">
+          <div class="sub-card">
+            <div class="sub-card-header">
+              <h3 class="sub-card-title">Set Trainer Working Hours</h3>
+              <span class="section-badge">3 steps</span>
+            </div>
+
+            <div class="trainer-step">
+              <div class="trainer-step-head">
+                <span class="trainer-step-num">1</span>
+                <div><strong>Select trainer &amp; date scope</strong><span>Choose a single date or a date range</span></div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="trainerSelect">Trainer</label>
+                  <select id="trainerSelect"></select>
+                </div>
+                <div class="form-group">
+                  <span class="container-label" id="trainerScopeLabel">Date scope</span>
+                  <div role="group" aria-labelledby="trainerScopeLabel" style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline active-toggle" id="trainerScopeSingleBtn" aria-pressed="true">Single Date</button>
+                    <button type="button" class="btn btn-outline" id="trainerScopeRangeBtn" aria-pressed="false">Date Range</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-grid-2" style="margin-top:10px;">
+                <div class="form-group" id="trainerSingleDateGroup">
+                  <label for="trainerSingleDate">Working date</label>
+                  <input type="date" id="trainerSingleDate" />
+                </div>
+                <div class="form-group" id="trainerRangeStartGroup" style="display:none;">
+                  <label for="trainerRangeStart">Range start</label>
+                  <input type="date" id="trainerRangeStart" />
+                </div>
+                <div class="form-group" id="trainerRangeEndGroup" style="display:none;">
+                  <label for="trainerRangeEnd">Range end</label>
+                  <input type="date" id="trainerRangeEnd" />
+                </div>
+              </div>
+            </div>
+
+            <div class="trainer-step">
+              <div class="trainer-step-head">
+                <span class="trainer-step-num">2</span>
+                <div><strong>Set recurring working hours</strong><span>Repeat the hours weekly or monthly inside the selected scope</span></div>
+              </div>
+              <div role="group" aria-label="Recurrence" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <button type="button" class="btn btn-outline active-toggle" id="trainerWeeklyBtn" aria-pressed="true">Weekly</button>
+                <button type="button" class="btn btn-outline" id="trainerMonthlyBtn" aria-pressed="false">Monthly</button>
+              </div>
+              <div id="trainerWeeklyPanel">
+                <div class="trainer-day-list" id="trainerWeeklyRows"></div>
+              </div>
+              <div id="trainerMonthlyPanel" style="display:none;">
+                <span class="container-label">Days of the month</span>
+                <div class="trainer-dom-grid" id="trainerMonthlyGrid" role="group" aria-label="Days of the month"></div>
+                <div class="form-grid-2" style="margin-top:10px;">
+                  <div class="form-group"><label for="trainerMonthlyStart">Start time</label><input type="time" id="trainerMonthlyStart" value="10:00" /></div>
+                  <div class="form-group"><label for="trainerMonthlyEnd">End time</label><input type="time" id="trainerMonthlyEnd" value="14:00" /></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="trainer-step">
+              <div class="trainer-step-head">
+                <span class="trainer-step-num">3</span>
+                <div><strong>Review &amp; save</strong><span>Preview the generated working days before saving</span></div>
+              </div>
+              <div class="capacity-box" id="trainerRuleSummary">Select a date scope and working hours to preview the schedule.</div>
+              <div class="trainer-occurrence-list" id="trainerOccurrencePreview" aria-live="polite"></div>
+              <button type="button" class="btn btn-primary" id="saveTrainerScheduleBtn" style="width:100%;margin-top:10px;">Save Working Hours</button>
+              <div class="inline-feedback" id="trainerFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-header">
+              <h3 class="sub-card-title">Saved Trainer Schedules</h3>
+              <span class="pane-badge" id="trainerRuleCountBadge" style="background:var(--primary-light);color:var(--primary);border-color:#bfdbfe;">0 rules</span>
+            </div>
+            <div class="trainer-rule-list" id="savedTrainerScheduleList"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1664,6 +1791,12 @@
     // =========================================================================
     // 2. CENTRALIZED STORE, SEED & VERSIONED STORAGE
     // =========================================================================
+    const DEFAULT_TRAINERS = [
+      { id: "trn-1", name: "Ram Bahadur Thapa", role: "Senior Instructor" },
+      { id: "trn-2", name: "Sita Sharma", role: "Car Instructor" },
+      { id: "trn-3", name: "Kiran Bhandari", role: "Bike Instructor" }
+    ];
+
     function createSeedState() {
       return {
         version: SCHEMA_VERSION,
@@ -1693,6 +1826,23 @@
           { id: "prof-8", name: "Nisha Karki", phone: "+977 9851098765", plan: "Starter Pack (Car)" },
           { id: "prof-9", name: "Anjali Maharjan", phone: "+977 9813445566", plan: "Starter Pack (Car)" },
           { id: "prof-10", name: "Himalayan Builders Co.", phone: "+977 9851223344", plan: "Complete Mastery (JCB)" }
+        ],
+        trainers: DEFAULT_TRAINERS.map((trainer) => ({ ...trainer })),
+        trainerSchedules: [
+          {
+            id: "tsc-1",
+            trainerId: "trn-1",
+            scope: "range",
+            startDate: "2026-11-23",
+            endDate: "2026-12-04",
+            recurrence: "weekly",
+            weekly: [
+              { day: 1, start: "09:00", end: "17:00" },
+              { day: 3, start: "09:00", end: "17:00" },
+              { day: 5, start: "09:00", end: "13:00" }
+            ],
+            monthly: []
+          }
         ],
         schedulesByVehicleDate: {
           "veh-1": {
@@ -1744,6 +1894,8 @@
         if (parsed && Array.isArray(parsed.vehicles) && parsed.schedulesByVehicleDate) {
           parsed.version = SCHEMA_VERSION;
           parsed.seq = Number(parsed.seq) || 500;
+          if (!Array.isArray(parsed.trainers) || !parsed.trainers.length) parsed.trainers = DEFAULT_TRAINERS.map((trainer) => ({ ...trainer }));
+          if (!Array.isArray(parsed.trainerSchedules)) parsed.trainerSchedules = [];
           return parsed;
         }
       } catch (_e) {}
@@ -2029,7 +2181,7 @@
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
         if (visible) setActiveModuleLink(visible.target.id);
       }, { rootMargin: "-18% 0px -68% 0px", threshold: [0, .15, .35, .6] });
-      ["paneBookingsCalendar","paneUserBooking","paneUserProfiles","panePackagesManager","paneVehicleRegistration","paneFleetManager"].forEach((id) => {
+      ["paneBookingsCalendar","paneUserBooking","paneUserProfiles","paneTrainerSchedule","panePackagesManager","paneVehicleRegistration","paneFleetManager"].forEach((id) => {
         const pane = document.getElementById(id); if (pane) navObserver.observe(pane);
       });
     }
@@ -3931,6 +4083,278 @@
     })();
 
     // =========================================================================
+    // 9.5 TRAINER SCHEDULE: SINGLE DATE / RANGE + WEEKLY / MONTHLY RECURRENCE
+    // =========================================================================
+    const TRAINER_WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    let trainerScope = "single";
+    let trainerRecurrence = "weekly";
+    const trainerMonthlyDays = new Set([1, 15]);
+
+    function getTrainers() {
+      return Array.isArray(store.trainers) ? store.trainers : [];
+    }
+
+    function getTrainerRules() {
+      return Array.isArray(store.trainerSchedules) ? store.trainerSchedules : [];
+    }
+
+    function buildTrainerWeekdayRows() {
+      document.getElementById("trainerWeeklyRows").innerHTML = [1, 2, 3, 4, 5, 6, 0].map((day) => {
+        const active = day >= 1 && day <= 5;
+        return `<div class="trainer-day-row${active ? "" : " is-off"}" data-day="${day}">
+          <label><input type="checkbox"${active ? " checked" : ""} />${TRAINER_WEEKDAYS[day]}</label>
+          <input type="time" data-role="weekly-start" value="09:00" aria-label="${TRAINER_WEEKDAYS[day]} start time" />
+          <span class="trainer-time-sep">to</span>
+          <input type="time" data-role="weekly-end" value="${day === 6 ? "13:00" : "17:00"}" aria-label="${TRAINER_WEEKDAYS[day]} end time" />
+        </div>`;
+      }).join("");
+    }
+
+    function buildTrainerMonthDays() {
+      document.getElementById("trainerMonthlyGrid").innerHTML = Array.from({ length: 31 }, (_, i) => i + 1).map((day) =>
+        `<button type="button" class="trainer-dom-chip${trainerMonthlyDays.has(day) ? " active-toggle" : ""}" data-dom="${day}" aria-pressed="${trainerMonthlyDays.has(day)}">${day}</button>`
+      ).join("");
+    }
+
+    function readTrainerDraft() {
+      const startDate = trainerScope === "single"
+        ? document.getElementById("trainerSingleDate").value
+        : document.getElementById("trainerRangeStart").value;
+      const rule = {
+        trainerId: document.getElementById("trainerSelect").value,
+        scope: trainerScope,
+        startDate,
+        endDate: trainerScope === "single" ? startDate : document.getElementById("trainerRangeEnd").value,
+        recurrence: trainerRecurrence,
+        weekly: [],
+        monthly: []
+      };
+      if (trainerRecurrence === "weekly") {
+        document.querySelectorAll("#trainerWeeklyRows .trainer-day-row").forEach((row) => {
+          if (!row.querySelector('input[type="checkbox"]').checked) return;
+          rule.weekly.push({
+            day: Number(row.dataset.day),
+            start: row.querySelector('[data-role="weekly-start"]').value || "09:00",
+            end: row.querySelector('[data-role="weekly-end"]').value || "17:00"
+          });
+        });
+      } else {
+        const start = document.getElementById("trainerMonthlyStart").value || "10:00";
+        const end = document.getElementById("trainerMonthlyEnd").value || "14:00";
+        [...trainerMonthlyDays].sort((a, b) => a - b).forEach((day) => rule.monthly.push({ dayOfMonth: day, start, end }));
+      }
+      return rule;
+    }
+
+    function validateTrainerRule(rule) {
+      if (!rule.trainerId) return "Select a trainer first.";
+      if (!rule.startDate) return rule.scope === "single" ? "Choose the working date." : "Choose the range start date.";
+      if (rule.scope === "range") {
+        if (!rule.endDate) return "Choose the range end date.";
+        if (rule.endDate < rule.startDate) return "Range end must be on or after the range start.";
+      }
+      const pattern = rule.recurrence === "weekly" ? rule.weekly : rule.monthly;
+      if (!pattern.length) return rule.recurrence === "weekly" ? "Tick at least one weekday." : "Select at least one day of the month.";
+      if (pattern.some((p) => timeToMinutes(p.start) >= timeToMinutes(p.end))) return "Each working block needs an end time after its start time.";
+      return "";
+    }
+
+    function computeTrainerOccurrences(rule) {
+      const out = [];
+      if (!rule.startDate) return out;
+      const endKey = rule.scope === "single" ? rule.startDate : (rule.endDate || rule.startDate);
+      if (endKey < rule.startDate) return out;
+      const pattern = rule.recurrence === "weekly" ? rule.weekly : rule.monthly;
+      const lookup = new Map();
+      pattern.forEach((p) => lookup.set(rule.recurrence === "weekly" ? p.day : p.dayOfMonth, p));
+      const cursor = parseLocalDate(rule.startDate);
+      const last = parseLocalDate(endKey);
+      let guard = 0;
+      while (cursor <= last && guard < 800) {
+        const hit = rule.recurrence === "weekly" ? lookup.get(cursor.getDay()) : lookup.get(cursor.getDate());
+        if (hit) out.push({ date: formatDateKey(cursor), start: hit.start, end: hit.end });
+        cursor.setDate(cursor.getDate() + 1);
+        guard++;
+      }
+      return out;
+    }
+
+    function describeTrainerScope(rule) {
+      if (rule.scope === "single") return `Single date · ${formatLongDate(rule.startDate)}`;
+      return `Date range · ${formatLongDate(rule.startDate)} → ${formatLongDate(rule.endDate)}`;
+    }
+
+    function describeTrainerRule(rule) {
+      const times = (list) => [...new Set(list.map((p) => `${p.start} – ${p.end}`))].join(" / ");
+      if (rule.recurrence === "weekly") {
+        const days = [...rule.weekly].sort((a, b) => a.day - b.day).map((p) => TRAINER_WEEKDAYS[p.day]).join(", ");
+        return `Every ${days} · ${times(rule.weekly)}`;
+      }
+      const days = [...rule.monthly].sort((a, b) => a.dayOfMonth - b.dayOfMonth).map((p) => `day ${p.dayOfMonth}`).join(", ");
+      return `Monthly on ${days} · ${times(rule.monthly)}`;
+    }
+
+    function updateTrainerPreview() {
+      const rule = readTrainerDraft();
+      const summary = document.getElementById("trainerRuleSummary");
+      const list = document.getElementById("trainerOccurrencePreview");
+      const saveBtn = document.getElementById("saveTrainerScheduleBtn");
+      const trainer = getTrainers().find((t) => t.id === rule.trainerId);
+      const error = validateTrainerRule(rule);
+      if (error) {
+        summary.className = "capacity-box warning";
+        summary.textContent = error;
+        list.innerHTML = "";
+        saveBtn.disabled = true;
+        return;
+      }
+      const occurrences = computeTrainerOccurrences(rule);
+      if (!occurrences.length) {
+        summary.className = "capacity-box warning";
+        summary.textContent = `${trainer ? trainer.name : "This trainer"} — ${describeTrainerRule(rule)} matches no dates in the selected scope.`;
+        list.innerHTML = "";
+        saveBtn.disabled = true;
+        return;
+      }
+      summary.className = "capacity-box ok";
+      summary.innerHTML = `<strong>${escapeHtml(trainer ? trainer.name : "Trainer")}</strong> · ${escapeHtml(describeTrainerScope(rule))}<br />${escapeHtml(describeTrainerRule(rule))} — <strong>${occurrences.length} working day${occurrences.length === 1 ? "" : "s"}</strong>`;
+      const shown = occurrences.slice(0, 12);
+      list.innerHTML = shown.map((o) => `<div class="trainer-occurrence-row"><strong>${formatShortDateWithYear(o.date)}</strong><span>${o.start} – ${o.end}</span></div>`).join("")
+        + (occurrences.length > shown.length ? `<div class="trainer-rule-meta">+ ${occurrences.length - shown.length} more working day${occurrences.length - shown.length === 1 ? "" : "s"}</div>` : "");
+      saveBtn.disabled = false;
+    }
+
+    function renderSavedTrainerSchedules() {
+      const wrap = document.getElementById("savedTrainerScheduleList");
+      const rules = getTrainerRules();
+      document.getElementById("trainerRuleCountBadge").textContent = `${rules.length} rule${rules.length === 1 ? "" : "s"}`;
+      if (!rules.length) {
+        wrap.innerHTML = `<div class="trainer-empty-note">No working hours saved yet. Set a date scope and recurring hours to create one.</div>`;
+        return;
+      }
+      wrap.innerHTML = rules.map((rule) => {
+        const trainer = getTrainers().find((t) => t.id === rule.trainerId);
+        const days = computeTrainerOccurrences(rule).length;
+        return `<article class="trainer-rule-card">
+          <div class="trainer-rule-card-head">
+            <strong>${escapeHtml(trainer ? trainer.name : "Unknown trainer")}</strong>
+            <button type="button" class="btn btn-danger-sm" data-delete-trainer-rule="${rule.id}">Delete</button>
+          </div>
+          <div class="trainer-rule-meta">
+            <b>${escapeHtml(describeTrainerScope(rule))}</b><br />
+            ${escapeHtml(describeTrainerRule(rule))}<br />
+            ${days} working day${days === 1 ? "" : "s"} in scope
+          </div>
+        </article>`;
+      }).join("");
+      wrap.querySelectorAll("[data-delete-trainer-rule]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          store.trainerSchedules = getTrainerRules().filter((rule) => rule.id !== btn.dataset.deleteTrainerRule);
+          persistStore();
+          renderTrainerSchedulePane();
+          showToast("Trainer working hours removed.", "info");
+        });
+      });
+    }
+
+    function renderTrainerSchedulePane() {
+      const select = document.getElementById("trainerSelect");
+      const trainers = getTrainers();
+      const previous = select.value;
+      select.innerHTML = trainers.map((t) => `<option value="${t.id}">${escapeHtml(t.name)} — ${escapeHtml(t.role)}</option>`).join("");
+      if (trainers.some((t) => t.id === previous)) select.value = previous;
+      document.getElementById("trainerScheduleBadge").textContent = `${trainers.length} Trainer${trainers.length === 1 ? "" : "s"} • ${getTrainerRules().length} Schedule${getTrainerRules().length === 1 ? "" : "s"}`;
+      renderSavedTrainerSchedules();
+      updateTrainerPreview();
+    }
+
+    function setTrainerScope(scope) {
+      trainerScope = scope;
+      const singleBtn = document.getElementById("trainerScopeSingleBtn");
+      const rangeBtn = document.getElementById("trainerScopeRangeBtn");
+      singleBtn.classList.toggle("active-toggle", scope === "single");
+      singleBtn.setAttribute("aria-pressed", String(scope === "single"));
+      rangeBtn.classList.toggle("active-toggle", scope === "range");
+      rangeBtn.setAttribute("aria-pressed", String(scope === "range"));
+      document.getElementById("trainerSingleDateGroup").style.display = scope === "single" ? "" : "none";
+      document.getElementById("trainerRangeStartGroup").style.display = scope === "range" ? "" : "none";
+      document.getElementById("trainerRangeEndGroup").style.display = scope === "range" ? "" : "none";
+      updateTrainerPreview();
+    }
+
+    function setTrainerRecurrence(mode) {
+      trainerRecurrence = mode;
+      const weeklyBtn = document.getElementById("trainerWeeklyBtn");
+      const monthlyBtn = document.getElementById("trainerMonthlyBtn");
+      weeklyBtn.classList.toggle("active-toggle", mode === "weekly");
+      weeklyBtn.setAttribute("aria-pressed", String(mode === "weekly"));
+      monthlyBtn.classList.toggle("active-toggle", mode === "monthly");
+      monthlyBtn.setAttribute("aria-pressed", String(mode === "monthly"));
+      document.getElementById("trainerWeeklyPanel").style.display = mode === "weekly" ? "" : "none";
+      document.getElementById("trainerMonthlyPanel").style.display = mode === "monthly" ? "" : "none";
+      updateTrainerPreview();
+    }
+
+    buildTrainerWeekdayRows();
+    buildTrainerMonthDays();
+    document.getElementById("trainerSingleDate").value = TODAY_STR;
+    document.getElementById("trainerRangeStart").value = TODAY_STR;
+    (() => {
+      const rangeEnd = parseLocalDate(TODAY_STR);
+      rangeEnd.setDate(rangeEnd.getDate() + 14);
+      document.getElementById("trainerRangeEnd").value = formatDateKey(rangeEnd);
+    })();
+
+    document.getElementById("trainerScopeSingleBtn").addEventListener("click", () => setTrainerScope("single"));
+    document.getElementById("trainerScopeRangeBtn").addEventListener("click", () => setTrainerScope("range"));
+    document.getElementById("trainerWeeklyBtn").addEventListener("click", () => setTrainerRecurrence("weekly"));
+    document.getElementById("trainerMonthlyBtn").addEventListener("click", () => setTrainerRecurrence("monthly"));
+
+    document.getElementById("trainerWeeklyRows").addEventListener("change", (e) => {
+      if (e.target.matches('input[type="checkbox"]')) {
+        e.target.closest(".trainer-day-row").classList.toggle("is-off", !e.target.checked);
+      }
+      updateTrainerPreview();
+    });
+    document.getElementById("trainerWeeklyRows").addEventListener("input", updateTrainerPreview);
+
+    document.getElementById("trainerMonthlyGrid").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-dom]");
+      if (!chip) return;
+      const day = Number(chip.dataset.dom);
+      if (trainerMonthlyDays.has(day)) trainerMonthlyDays.delete(day);
+      else trainerMonthlyDays.add(day);
+      chip.classList.toggle("active-toggle", trainerMonthlyDays.has(day));
+      chip.setAttribute("aria-pressed", String(trainerMonthlyDays.has(day)));
+      updateTrainerPreview();
+    });
+
+    ["trainerSelect", "trainerSingleDate", "trainerRangeStart", "trainerRangeEnd", "trainerMonthlyStart", "trainerMonthlyEnd"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateTrainerPreview);
+      document.getElementById(id).addEventListener("change", updateTrainerPreview);
+    });
+
+    document.getElementById("saveTrainerScheduleBtn").addEventListener("click", () => {
+      const rule = readTrainerDraft();
+      const error = validateTrainerRule(rule);
+      if (error) {
+        setInlineFeedback("trainerFeedback", error, "error");
+        return;
+      }
+      const occurrences = computeTrainerOccurrences(rule);
+      if (!occurrences.length) {
+        setInlineFeedback("trainerFeedback", "No dates match this pattern in the selected scope.", "error");
+        return;
+      }
+      const trainer = getTrainers().find((t) => t.id === rule.trainerId);
+      store.trainerSchedules = [...getTrainerRules(), { id: nextId("tsc"), ...rule }];
+      persistStore();
+      renderTrainerSchedulePane();
+      setInlineFeedback("trainerFeedback", `Saved ${occurrences.length} working day${occurrences.length === 1 ? "" : "s"} for ${trainer ? trainer.name : "the trainer"}.`, "success");
+      showToast("Trainer working hours saved.", "success");
+    });
+
+    // =========================================================================
     // 10. GLOBAL STATS, RENDER LOOP & RESET
     // =========================================================================
     function updateStatsPill() {
@@ -3965,6 +4389,7 @@
       renderSlotInspector();
       renderUserBookingPane();
       renderProfilesPane();
+      renderTrainerSchedulePane();
       renderPackagesPane();
       renderFleetSelectionStep();
       renderMonthAndInspector();

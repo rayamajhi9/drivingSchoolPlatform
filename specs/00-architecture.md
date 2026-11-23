@@ -8,11 +8,16 @@
 - `#vehicle-list` — Registered fleet vehicles container
 - `#schedule-grid` — Slot schedule matrix
 - `#calendar-modal` — Pop-up modal for date/slot selection
+- `#paneTrainerSchedule` — Trainer schedule builder (single date / date range + weekly or monthly recurring hours)
+- `#trainerWeeklyRows`, `#trainerMonthlyGrid` — Recurrence inputs (weekday rows / day-of-month chips)
+- `#savedTrainerScheduleList` — Saved trainer working-hour rules
 
 ## State Keys
 - `vehicles` — Array of registered fleet items (bikes, cars, JCB/Excavators, mini buses, forklifts, tempos)
 - `bookings` — Active and historical slot assignments
 - `restWindows` — Configured cooldown/rest durations per vehicle category
+- `trainers` — Trainer roster (`id`, `name`, `role`)
+- `trainerSchedules` — Trainer working-hour rules: `{ trainerId, scope: "single"|"range", startDate, endDate, recurrence: "weekly"|"monthly", weekly: [{ day, start, end }], monthly: [{ dayOfMonth, start, end }] }`
 
 ## Line Number Reference
 - `<style>` block: Lines 1–XX
